@@ -1,0 +1,165 @@
+{
+  "versions": [
+    {
+      "id": "v1",
+      "tools": [
+        {
+          "name": "lookup",
+          "inputSchema": {
+            "type": "object",
+            "properties": {
+              "q": {
+                "type": "string"
+              }
+            },
+            "required": ["q"],
+            "additionalProperties": false
+          },
+          "outputSchema": {
+            "type": "object",
+            "properties": {
+              "items": {
+                "type": "array",
+                "items": {
+                  "type": "string"
+                }
+              }
+            },
+            "required": ["items"]
+          }
+        }
+      ],
+      "calls": [
+        {
+          "name": "lookup",
+          "arguments": {
+            "q": "ceramics"
+          }
+        }
+      ],
+      "results": [
+        {
+          "name": "lookup",
+          "structuredContent": {
+            "items": ["pottery"]
+          }
+        }
+      ]
+    },
+    {
+      "id": "bridge",
+      "tools": [
+        {
+          "name": "lookup",
+          "inputSchema": {
+            "type": "object",
+            "properties": {
+              "q": {
+                "type": "string"
+              },
+              "query": {
+                "type": "string"
+              }
+            },
+            "anyOf": [
+              {
+                "required": ["q"]
+              },
+              {
+                "required": ["query"]
+              }
+            ],
+            "additionalProperties": false
+          },
+          "outputSchema": {
+            "type": "object",
+            "properties": {
+              "items": {
+                "type": "array",
+                "items": {
+                  "type": "string"
+                }
+              },
+              "hits": {
+                "type": "array",
+                "items": {
+                  "type": "string"
+                }
+              }
+            },
+            "required": ["items", "hits"]
+          }
+        }
+      ],
+      "calls": [
+        {
+          "name": "lookup",
+          "arguments": {
+            "q": "ceramics"
+          }
+        },
+        {
+          "name": "lookup",
+          "arguments": {
+            "query": "ceramics"
+          }
+        }
+      ],
+      "results": [
+        {
+          "name": "lookup",
+          "structuredContent": {
+            "items": ["pottery"],
+            "hits": ["pottery"]
+          }
+        }
+      ]
+    },
+    {
+      "id": "v3",
+      "tools": [
+        {
+          "name": "lookup",
+          "inputSchema": {
+            "type": "object",
+            "properties": {
+              "query": {
+                "type": "string"
+              }
+            },
+            "required": ["query"],
+            "additionalProperties": false
+          },
+          "outputSchema": {
+            "type": "object",
+            "properties": {
+              "hits": {
+                "type": "array",
+                "items": {
+                  "type": "string"
+                }
+              }
+            },
+            "required": ["hits"]
+          }
+        }
+      ],
+      "calls": [
+        {
+          "name": "lookup",
+          "arguments": {
+            "query": "ceramics"
+          }
+        }
+      ],
+      "results": [
+        {
+          "name": "lookup",
+          "structuredContent": {
+            "hits": ["pottery"]
+          }
+        }
+      ]
+    }
+  ]
+}

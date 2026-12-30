@@ -1,0 +1,24 @@
+{
+  "name": "mcp-rollout",
+  "version": "0.1.0",
+  "private": true,
+  "type": "module",
+  "license": "MIT",
+  "description": "Plan MCP upgrades against recorded request and result fixtures.",
+  "engines": {
+    "node": ">=24.12.0"
+  },
+  "packageManager": "pnpm@11.25.0",
+  "scripts": {
+    "test": "node --test rollout.test.ts",
+    "check": "tsc --noEmit",
+    "demo": "node cli.ts bridge.json"
+  },
+  "dependencies": {
+    "ajv": "8.21.0"
+  },
+  "devDependencies": {
+    "@types/node": "24.10.1",
+    "typescript": "5.9.3"
+  }
+}
